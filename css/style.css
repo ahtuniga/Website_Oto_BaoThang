@@ -1,0 +1,1290 @@
+/* =========================================================
+   BẢO THẮNG AUTO - style.css
+   Mục lục:
+     01. Biến & Reset
+     02. Tiện ích chung (container, tiêu đề, nút)
+     03. Header
+     04. Hero + form tìm kiếm
+     05. Thẻ xe & lưới xe
+     06. Tìm kiếm phổ biến (hãng xe)
+     07. Đối tác liên kết
+     08. Banner cẩm nang
+     09. Đánh giá
+     10. Bài viết
+     11. Footer
+     12. Nút liên hệ nổi
+     13. Trang chi tiết xe
+     14. Responsive
+   ========================================================= */
+
+/* ---------- 01. BIẾN & RESET ---------- */
+:root {
+  --navy: #0f2a4a;          /* Màu thương hiệu chính */
+  --navy-soft: #1c3f68;
+  --blue: #1763c6;          /* Nút, liên kết */
+  --blue-dark: #124da0;
+  --amber: #e8820c;         /* Giá bán, khuyến mãi */
+  --amber-soft: #fff4e2;
+  --zalo: #0068ff;
+  --green: #0f9d58;
+
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --line: #e1e7ef;
+  --text: #17263a;
+  --muted: #5d6f85;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.06);
+  --shadow: 0 8px 24px rgba(15, 42, 74, 0.09);
+  --shadow-lg: 0 18px 46px rgba(15, 42, 74, 0.16);
+  --max: 1220px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  /* Lưới chống tràn ngang: bảo vệ khi có hiệu ứng transform/scale ở card, hero, v.v. */
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0 0 10px; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- 02. TIỆN ÍCH CHUNG ---------- */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin: 0 0 20px;
+}
+
+.car-category,
+.popular-searches,
+.dealers-section,
+.help-banner-section,
+.reviews-section,
+.articles-section {
+  padding: 46px 0 6px;
+}
+
+.section-header-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.center-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-block { width: 100%; text-align: center; }
+
+.btn-outline-dark {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-outline-dark:hover { background: var(--navy); color: #fff; }
+
+/* ---------- 03. HEADER ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.logo-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.logo-text em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  margin-right: auto;
+}
+
+.nav-links a {
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.saved-btn {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.saved-btn:hover { color: var(--amber); }
+
+.btn-hotline-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: background 0.2s;
+}
+.btn-hotline-top:hover { background: var(--navy-soft); }
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  font-size: 1.35rem;
+  color: var(--navy);
+  padding: 4px 8px;
+}
+
+/* ---------- 04. HERO + FORM TÌM KIẾM ---------- */
+.hero-section {
+  /* Lớp phủ tối bên trái để chữ trắng luôn đọc được trên mọi ảnh nền */
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 70%),
+              url('../assets/images/banner.jpg') center/cover no-repeat;
+  background-color: var(--navy);
+  padding: 58px 0;
+}
+
+.hero-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-banner { color: #fff; }
+
+.hero-banner h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-banner p {
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 26px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.hero-stats div { display: flex; flex-direction: column; }
+.hero-stats strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+.hero-stats span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.search-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-lg);
+}
+
+.search-box h3 {
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.search-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 9px 6px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.tabs button:hover { color: var(--navy); }
+.tabs button.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.search-form { display: grid; gap: 12px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.search-form label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.search-form select,
+.search-form input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.search-form select:focus,
+.search-form input:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.btn-search {
+  margin-top: 4px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--amber);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.btn-search:hover { background: #cf7208; }
+.btn-search:active { transform: scale(0.98); }
+
+.btn-reset {
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.btn-reset:hover { color: var(--navy); }
+
+/* ---------- 05. THẺ XE & LƯỚI XE ---------- */
+.sort-wrap {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.sort-wrap select {
+  display: block;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 22px;
+}
+
+.car-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #cfdae8;
+}
+
+.car-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #eef2f7;
+  overflow: hidden;
+}
+.car-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.car-card:hover .car-img img { transform: scale(1.06); }
+
+.car-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+  transition: color 0.2s, transform 0.15s;
+}
+.save-btn:hover { transform: scale(1.08); }
+.save-btn.is-saved { color: #e0245e; }
+
+.car-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.car-type {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.car-name {
+  font-size: 1.03rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.car-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.car-specs i {
+  margin-right: 5px;
+  color: #93a4b8;
+}
+
+.car-price-row {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.car-price {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--amber);
+}
+
+.car-price-old {
+  font-size: 0.8rem;
+  color: #94a3b4;
+  text-decoration: line-through;
+}
+
+.car-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.empty-state i {
+  font-size: 2rem;
+  color: #b7c3d2;
+  margin-bottom: 12px;
+}
+.empty-state h3 { color: var(--navy); margin-bottom: 6px; }
+.empty-state p { color: var(--muted); max-width: 52ch; margin: 0 auto; }
+
+/* ---------- 06. TÌM KIẾM PHỔ BIẾN ---------- */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.brand-item {
+  padding: 15px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--navy);
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.brand-item:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.brand-item.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* ---------- 07. ĐỐI TÁC LIÊN KẾT ---------- */
+.dealer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.dealer-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.dealer-card:hover { box-shadow: var(--shadow); }
+
+.dealer-logo {
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: #f0f4f9;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: center;
+}
+
+.dealer-info { padding: 14px 16px 16px; }
+.dealer-name { font-weight: 600; color: var(--text); }
+.dealer-count { font-size: 0.86rem; color: var(--muted); }
+
+/* ---------- 08. BANNER CẨM NANG ---------- */
+.help-banner {
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-soft) 100%);
+  border-radius: var(--radius-lg);
+  padding: 44px 40px;
+  color: #fff;
+}
+
+.help-content h2 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+.help-content p {
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 56ch;
+  margin-bottom: 22px;
+}
+
+.help-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-help-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.93rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-help-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+
+/* ---------- 09. ĐÁNH GIÁ ---------- */
+.slider-arrows { display: flex; gap: 8px; }
+.slider-arrows button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  transition: border-color 0.2s, color 0.2s;
+}
+.slider-arrows button:hover { border-color: var(--blue); color: var(--blue); }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.review-card:hover { box-shadow: var(--shadow); }
+
+.review-img { aspect-ratio: 16 / 10; background: #eef2f7; }
+.review-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.review-body { padding: 14px 16px 16px; }
+.review-name {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.review-body p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- 10. BÀI VIẾT ---------- */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.article-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.article-card:hover { box-shadow: var(--shadow); }
+
+.article-img-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #eef2f7;
+}
+.article-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.article-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.article-badge.badge-alt { background: var(--navy); }
+
+.article-content { padding: 16px; }
+.article-title {
+  font-size: 1.04rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.article-content p {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- 11. FOOTER ---------- */
+.footer {
+  margin-top: 60px;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 44px 20px 30px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.footer-socials a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: background 0.2s;
+}
+.footer-socials a:hover { background: rgba(255, 255, 255, 0.16); }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.94rem;
+}
+.footer-links a { color: rgba(255, 255, 255, 0.85); }
+.footer-links a:hover { color: #fff; text-decoration: underline; }
+
+.footer-info-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  padding-top: 28px;
+}
+
+.footer-brand h2 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.trust-rating {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.trust-word { font-size: 0.88rem; font-weight: 600; color: #fff; }
+.trust-rating .stars {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 6px;
+  color: #00b67a;
+}
+.trust-rating p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.footer-text { font-size: 0.9rem; }
+.footer-text strong { color: #fff; }
+.footer-text a { text-decoration: underline; }
+
+.copyright {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- 12. NÚT LIÊN HỆ NỔI ---------- */
+.floating-contact {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Định dạng chuẩn cho nút: Ép font chữ và canh giữa hoàn hảo */
+.fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase; /* Tự động viết hoa toàn bộ để tránh lỗi font */
+    letter-spacing: 0.5px;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, filter 0.2s;
+}
+
+.fab i {
+    font-size: 18px;
+}
+
+/* Nút Zalo */
+.zalo-btn {
+    background: #0068ff;
+}
+.zalo-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* Nút Gọi Ngay - Kèm hiệu ứng nhịp đập */
+.call-btn {
+    background: #0f9d58;
+    animation: pulse-green 2s infinite; /* Kích hoạt nhịp đập */
+}
+.call-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    animation: none; /* Dừng đập khi khách hàng rê chuột vào */
+    filter: brightness(1.1);
+}
+
+/* Cấu hình hoạt ảnh nhịp đập tỏa ra ngoài */
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(15, 157, 88, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(15, 157, 88, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(15, 157, 88, 0); }
+}
+
+/* ---------- 13. TRANG CHI TIẾT XE ---------- */
+.detail-page { padding: 24px 0 10px; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--blue); }
+.breadcrumb i { font-size: 0.7rem; color: #9fb0c2; }
+
+.not-found {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 60px 24px;
+  text-align: center;
+}
+.not-found i { font-size: 2.6rem; color: #b7c3d2; margin-bottom: 14px; }
+.not-found h2 { color: var(--navy); margin-bottom: 8px; }
+.not-found p { color: var(--muted); max-width: 48ch; margin: 0 auto 22px; }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Thư viện ảnh */
+.gallery { margin-bottom: 22px; }
+
+.gallery-main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #eef2f7;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+
+.gallery-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #eef2f7;
+  padding: 0;
+  transition: border-color 0.2s;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { border-color: #b9c8da; }
+.thumb.active { border-color: var(--blue); }
+
+/* Tiêu đề bản mobile (ẩn ở desktop) */
+.detail-head-mobile { display: none; margin-bottom: 18px; }
+.detail-head-mobile h1 { font-size: 1.4rem; color: var(--navy); margin-bottom: 6px; }
+
+/* Thông số nhanh */
+.quick-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.quick-item i { font-size: 1.05rem; color: var(--blue); }
+.quick-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.quick-item strong { font-size: 0.97rem; color: var(--navy); }
+
+/* Khối nội dung */
+.detail-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.detail-block h2 {
+  font-size: 1.16rem;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.detail-block p { color: var(--text); max-width: 72ch; }
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+.spec-table th,
+.spec-table td {
+  padding: 11px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.spec-table th {
+  width: 42%;
+  font-weight: 500;
+  color: var(--muted);
+}
+.spec-table td { font-weight: 600; color: var(--navy); }
+.spec-table tr:last-child th,
+.spec-table tr:last-child td { border-bottom: 0; }
+
+.commit-block { background: var(--amber-soft); border-color: #f5ddb8; }
+.commit-list { display: grid; gap: 10px; }
+.commit-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.94rem;
+}
+.commit-list i { color: var(--green); margin-top: 4px; }
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+.feature-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.feature-list i { color: var(--blue); margin-top: 5px; font-size: 0.8rem; }
+
+/* Cột chốt sale */
+.detail-side { position: sticky; top: 90px; }
+
+.sale-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.car-title {
+  font-size: 1.33rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.car-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.car-meta span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.price-wrap {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.price-main {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--amber);
+  line-height: 1.1;
+}
+.price-old {
+  font-size: 0.88rem;
+  color: #94a3b4;
+  text-decoration: line-through;
+}
+.price-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+.cta-group { display: grid; gap: 10px; margin-bottom: 20px; }
+
+.btn-zalo,
+.btn-call {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: filter 0.2s;
+}
+.btn-zalo { background: var(--zalo); }
+.btn-call { background: var(--green); }
+.btn-zalo:hover,
+.btn-call:hover { filter: brightness(0.93); }
+.btn-zalo:active,
+.btn-call:active { transform: scale(0.98); }
+
+.btn-zalo i,
+.btn-call i { font-size: 1.15rem; }
+.btn-zalo small,
+.btn-call small {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.lead-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+.lead-form h3 {
+  font-size: 1rem;
+  color: var(--navy);
+}
+.lead-form input,
+.lead-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  resize: vertical;
+}
+.lead-form input:focus,
+.lead-form textarea:focus { border-color: var(--blue); outline: none; }
+
+.form-status { margin: 0; font-size: 0.85rem; }
+.form-status.error { color: #c62828; }
+.form-status.success { color: var(--green); }
+
+.side-trust {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.side-trust i { color: var(--amber); margin-top: 4px; }
+
+.related-section { padding-top: 40px; }
+
+/* ---------- 14. RESPONSIVE ---------- */
+
+/* Tablet ngang & laptop nhỏ */
+@media (max-width: 1080px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero-banner p { max-width: none; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .detail-side { position: static; }
+  .footer-info-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+
+/* Tablet dọc */
+@media (max-width: 900px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 0 20px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.28s ease, opacity 0.2s ease, padding 0.28s ease, visibility 0.28s;
+  }
+  .nav-links.open {
+    max-height: 400px;
+    opacity: 1;
+    visibility: visible;
+    padding: 8px 20px 14px;
+  }
+  .nav-links a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links a:hover { border-color: var(--line); }
+
+  .header-inner { position: relative; gap: 12px; }
+  .header-actions { order: 3; }
+  .saved-btn { display: none; }
+
+  .help-banner { padding: 32px 24px; }
+  .reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .review-card {
+    flex: 0 0 250px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+
+  .hero-section { padding: 36px 0; }
+  .hero-stats { gap: 20px; }
+  .hero-stats strong { font-size: 1.25rem; }
+
+  .search-box { padding: 20px; border-radius: var(--radius); }
+  .form-row { grid-template-columns: 1fr; }
+  .tabs button { font-size: 0.82rem; padding: 9px 4px; }
+  .tabs button i { display: none; }
+
+  .section-title { font-size: 1.35rem; }
+  .car-category,
+  .popular-searches,
+  .dealers-section,
+  .help-banner-section,
+  .reviews-section,
+  .articles-section { padding-top: 34px; }
+
+  .car-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .brand-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .detail-block { padding: 18px; }
+  .spec-table th { width: 46%; }
+
+  /* Ở mobile: tiêu đề + giá hiện ngay dưới ảnh, ẩn bản trong cột phải */
+  .detail-head-mobile { display: block; }
+  .sale-box .car-title,
+  .sale-box .price-wrap { display: none; }
+
+  .btn-hotline-top { padding: 10px 14px; font-size: 0.86rem; }
+
+  /* Nút nổi thu về dạng icon tròn cho đỡ che nội dung */
+  .floating-contact { right: 12px; bottom: 12px; gap: 12px; }
+  .fab {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    font-size: 0; /* ẩn phần chữ, chỉ giữ icon */
+  }
+  .fab i { font-size: 1.25rem; }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 400px) {
+  .car-grid { grid-template-columns: 1fr; }
+  .price-main { font-size: 1.7rem; }
+}
