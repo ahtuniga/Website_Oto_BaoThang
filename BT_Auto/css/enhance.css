@@ -1,0 +1,21 @@
+/* enhance.css - bổ sung giao diện hiện đại, nạp sau style.css */
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#17263a;color:#fff;padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:300;font-size:14px;pointer-events:none;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:16px;bottom:150px;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.25s;z-index:90}
+.to-top.show{opacity:1;visibility:visible}
+.saved-btn.on{background:var(--amber);color:#fff;border-radius:999px}
+body.saved-only .car-card:not(:has(.save-btn.is-saved)){display:none}
+.btn-tiktok,.fab.tiktok-btn{background:#111;color:#fff}
+.btn-tiktok{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:var(--radius-sm);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn-tiktok:hover{transform:translateY(-2px);background:#000}
+.share-btn{margin:8px 0 0;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.share-btn:hover{border-color:var(--blue);color:var(--blue)}
+.gallery-main img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(5,12,24,.94);display:flex;align-items:center;justify-content:center;z-index:400}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:8px}
+.lb-close,.lb-nav{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:28px;cursor:pointer}
+.lb-close{top:16px;right:16px}.lb-prev{left:14px}.lb-next{right:14px}
+.lb-nav:hover,.lb-close:hover{background:rgba(255,255,255,.28)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

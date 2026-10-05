@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chi tiết xe - Ô tô Bảo Thắng</title>
+    <meta name="description" id="metaDescription" content="Xem thông tin chi tiết, thông số kỹ thuật và giá bán xe tại Ô tô Bảo Thắng. Xe kiểm định kỹ, cam kết không đâm đụng, không ngập nước.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f2a4a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ô tô Bảo Thắng">
+    <meta property="og:title" id="ogTitle" content="Chi tiết xe - Ô tô Bảo Thắng">
+    <meta property="og:description" id="ogDescription" content="Xem thông tin chi tiết, thông số kỹ thuật và giá bán xe tại Ô tô Bảo Thắng.">
+    <meta property="og:image" id="ogImage" content="assets/images/banner.jpg">
+    <meta property="og:locale" content="vi_VN">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="js/main.js" defer></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/enhance.css">
+    <script src="js/enhance.js" defer></script>
+</head>
+<body>
+
+<!-- ============ HEADER (giống trang chủ) ============ -->
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo-brand">
+            <img src="assets/images/logo.png" alt="Bảo Thắng Auto" class="logo-img"
+                 onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f2a4a/ffffff?text=BT'">
+            <span class="logo-text">Bảo Thắng <em>Auto</em></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html#danh-sach-xe">Ô tô con</a>
+            <a href="index.html#danh-sach-xe">Xe tải</a>
+            <a href="index.html#doi-tac">Đại lý</a>
+            <a href="index.html#danh-gia">Đánh giá</a>
+            <a href="index.html#bai-viet">Kinh nghiệm</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="index.html#danh-sach-xe" class="saved-btn">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i> Đã lưu <span id="savedCount">0</span>
+            </a>
+            <a href="tel:0909123456" class="btn-hotline-top">
+                <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> 0909 123 456
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ============ NỘI DUNG CHI TIẾT ============ -->
+<!-- Toàn bộ khối bên dưới được JS đổ dữ liệu theo detail.html?id=... -->
+<div class="detail-page">
+    <div class="container">
+
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="index.html">Trang chủ</a>
+            <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+            <span id="crumbType">Kho xe</span>
+            <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+            <span id="crumbName">Chi tiết xe</span>
+        </nav>
+
+        <!-- Thông báo khi ID không tồn tại -->
+        <div class="not-found" id="notFound" hidden>
+            <i class="fa-solid fa-car-burst" aria-hidden="true"></i>
+            <h2>Không tìm thấy chiếc xe này</h2>
+            <p>Xe có thể đã được bán hoặc đường dẫn không đúng. Bạn xem các xe đang có tại showroom nhé.</p>
+            <a href="index.html#danh-sach-xe" class="btn-primary">Về kho xe</a>
+        </div>
+
+        <div id="detailContent">
+            <div class="detail-layout">
+
+                <!-- CỘT TRÁI: ẢNH + THÔNG SỐ -->
+                <div class="detail-main">
+
+                    <!-- Thư viện ảnh -->
+                    <div class="gallery">
+                        <div class="gallery-main">
+                            <span class="gallery-badge" id="galleryBadge" hidden></span>
+                            <img id="mainImage" src="" alt="Ảnh xe"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x520/e6ebf2/64748b?text=Anh+xe'">
+                        </div>
+                        <div class="gallery-thumbs" id="galleryThumbs"></div>
+                    </div>
+
+                    <!-- Tiêu đề + giá (hiển thị trên mobile, ẩn ở desktop) -->
+                    <div class="detail-head-mobile">
+                        <h1 id="carTitleMobile">Đang tải...</h1>
+                        <div class="price-main" id="carPriceMobile"></div>
+                    </div>
+
+                    <!-- Thông số nhanh -->
+                    <section class="quick-specs" id="quickSpecs"></section>
+
+                    <!-- Bảng thông số kỹ thuật -->
+                    <section class="detail-block">
+                        <h2>Thông số kỹ thuật</h2>
+                        <table class="spec-table">
+                            <tbody id="specTable"></tbody>
+                        </table>
+                    </section>
+
+                    <!-- Cam kết pháp lý & tình trạng -->
+                    <section class="detail-block commit-block">
+                        <h2>Cam kết của Bảo Thắng Auto</h2>
+                        <ul class="commit-list">
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Không đâm đụng, không tai nạn nặng - kiểm tra khung gầm bằng máy</li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Không ngập nước, không cháy nổ</li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Số khung, số máy nguyên bản, không tranh chấp hay cầm cố</li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Hỗ trợ sang tên trong 1 ngày làm việc, phí công chứng do showroom chịu</li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Cho phép mang xe đi kiểm tra tại garage do khách chỉ định</li>
+                        </ul>
+                    </section>
+
+                    <!-- Mô tả xe -->
+                    <section class="detail-block">
+                        <h2>Mô tả từ showroom</h2>
+                        <p id="carDescription"></p>
+                        <ul class="feature-list" id="featureList"></ul>
+                    </section>
+                </div>
+
+                <!-- CỘT PHẢI: GIÁ + CHỐT SALE -->
+                <aside class="detail-side">
+                    <div class="sale-box">
+                        <h1 class="car-title" id="carTitle">Đang tải...</h1>
+                        <div class="car-meta" id="carMeta"></div>
+
+                        <div class="price-wrap">
+                            <div class="price-main" id="carPrice"></div>
+                            <div class="price-old" id="carOldPrice" hidden></div>
+                            <div class="price-note">Giá đã bao gồm thuế, chưa gồm phí sang tên</div>
+                        </div>
+
+                        <div class="cta-group">
+                            <a href="#" class="btn-zalo" id="btnZalo">
+                                <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+                                <span>Chat Zalo thương lượng ngay<small>Trả lời trong 5 phút</small></span>
+                            </a>
+                            <a href="tel:0909123456" class="btn-call">
+                                <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+                                <span>Gọi hotline 0909 123 456<small>8h00 - 20h00 mỗi ngày</small></span>
+                            </a>
+                        </div>
+
+                        <form class="lead-form" id="leadForm" novalidate>
+                            <h3>Để lại số, nhận báo giá tốt nhất</h3>
+                            <input type="text" id="leadName" placeholder="Họ tên của bạn" autocomplete="name">
+                            <input type="tel" id="leadPhone" placeholder="Số điện thoại" autocomplete="tel" required>
+                            <textarea id="leadNote" rows="2" placeholder="Bạn cần trả góp, xem xe cuối tuần...?"></textarea>
+                            <button type="submit" class="btn-primary btn-block">Gửi yêu cầu báo giá</button>
+                            <p class="form-status" id="leadStatus" role="status"></p>
+                        </form>
+
+                        <div class="side-trust">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>Xem xe trực tiếp tại showroom Bảo Thắng, đặt lịch trước để xe được rửa sẵn.</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Xe tương tự -->
+            <section class="car-category related-section">
+                <h2 class="section-title">Xe cùng tầm giá</h2>
+                <div class="car-grid" id="relatedGrid"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Liên hệ</a>
+            <a href="index.html#bai-viet">Kinh nghiệm mua xe</a>
+            <a href="#">Điều khoản sử dụng</a>
+            <a href="#">Chính sách bảo mật</a>
+        </div>
+
+        <div class="footer-info-grid">
+            <div class="footer-brand">
+                <h2>Bảo Thắng Auto</h2>
+                <div class="trust-rating">
+                    <span class="trust-word">Khách hàng đánh giá: Tuyệt vời</span>
+                    <div class="stars">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p>Dựa trên 1.250 lượt đánh giá</p>
+                </div>
+            </div>
+            <div class="footer-text">
+                <p><strong>Ô tô Bảo Thắng - Uy tín tạo niềm tin.</strong> Chúng tôi kinh doanh ô tô con và xe tải đã qua sử dụng, mỗi xe được kiểm định nghiêm ngặt.</p>
+                <p><strong>Showroom:</strong> (Nhập địa chỉ showroom của bạn vào đây)</p>
+                <p><strong>Hotline:</strong> <a href="tel:0909123456">0909 123 456</a></p>
+                <p class="copyright">Copyright © 2026 Ô tô Bảo Thắng. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="floating-contact">
+    <a href="https://zalo.me/0909123456" target="_blank" rel="noopener" class="fab zalo-btn">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Chat Zalo
+    </a>
+    <a href="tel:0909123456" class="fab call-btn">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi ngay
+    </a>
+</div>
+
+</body>
+</html>
