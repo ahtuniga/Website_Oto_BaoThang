@@ -28,8 +28,8 @@
 
   function common() {
     document.querySelectorAll('a[aria-label="TikTok"]').forEach(a => { a.href = CONTACT.tiktok; a.target = '_blank'; a.rel = 'noopener'; });
-    const fl = $('.floating-contact');
-    if (fl) fl.insertAdjacentHTML('afterbegin', `<a href="${CONTACT.tiktok}" target="_blank" rel="noopener" class="fab tiktok-btn"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TIKTOK</a>`);
+    const fl = $('.float-actions');
+    if (fl) fl.insertAdjacentHTML('afterbegin', `<a href="${CONTACT.tiktok}" target="_blank" rel="noopener" class="fc-btn fc-tt" aria-label="Xem video xe trên TikTok"><span class="fc-ico"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><span class="fc-txt"><small>Xem video xe</small><strong>TikTok</strong></span></a>`);
     const up = document.createElement('button');
     up.className = 'to-top'; up.setAttribute('aria-label', 'Lên đầu trang'); up.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
     up.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
