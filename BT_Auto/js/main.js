@@ -12,331 +12,453 @@
 
 /* ---------- 1. CẤU HÌNH LIÊN HỆ ---------- */
 const CONTACT = {
-  hotline: '0909123456',
-  hotlineText: '0909 123 456',
-  zalo: 'https://zalo.me/0909123456'
+  hotline: '0977634440',
+  hotlineText: '0977 634 440',
+  zalo: 'https://zalo.me/0977634440'
 };
 
 /* ---------- 2. DỮ LIỆU XE ---------- */
 const CARS = [
-  // --- NHÓM 1: 8 XE BAN ĐẦU ---
   {
-    id: 'vios-2019-g',
-    name: 'Toyota Vios 1.5G AT',
-    brand: 'Toyota',
-    type: 'oto',
-    price: 425000000,
-    oldPrice: 455000000,
-    badge: 'Giảm 30 triệu',
-    year: 2019,
-    km: 62000,
-    fuel: 'Xăng',
-    gearbox: 'Tự động',
-    origin: 'Lắp ráp trong nước',
-    body: 'Sedan 5 chỗ',
-    engine: '1.5L, 107 mã lực',
-    color: 'Bạc',
-    plate: 'Biển TP.HCM, xe 1 chủ',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe gia đình sử dụng kỹ, bảo dưỡng đúng hạn tại hãng, sổ bảo dưỡng đầy đủ. Nội thất còn nguyên nilon sàn, máy và hộp số êm, lốp còn khoảng 80%.',
-    features: ['Camera lùi', 'Màn hình DVD Android', 'Cảm biến lùi', 'Ghế bọc da', 'Phanh ABS', 'Cân bằng điện tử'],
-    images: ['assets/images/vios-1.jpg', 'assets/images/vios-2.jpg', 'assets/images/vios-3.jpg', 'assets/images/vios-4.jpg']
+    "id": "lexus-gx470-2007",
+    "name": "Lexus GX470",
+    "brand": "Lexus",
+    "type": "oto",
+    "price": 558000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2007,
+    "km": 0,
+    "fuel": "Xăng",
+    "gearbox": "Tự động",
+    "origin": "Nhập khẩu",
+    "body": "SUV",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Lexus GX470 đời 2007, xe nhập khẩu nguyên bản, không lỗi.",
+    "features": [
+      "Xe nhập nguyên bản",
+      "Không lỗi"
+    ],
+    "images": [
+      "assets/images/lexus-gx470-2007-1.jpg",
+      "assets/images/lexus-gx470-2007-2.jpg",
+      "assets/images/lexus-gx470-2007-3.jpg",
+      "assets/images/lexus-gx470-2007-4.jpg",
+      "assets/images/lexus-gx470-2007-5.jpg",
+      "assets/images/lexus-gx470-2007-6.jpg"
+    ]
   },
   {
-    id: 'morning-2021-xline',
-    name: 'KIA Morning X-Line AT',
-    brand: 'KIA',
-    type: 'oto',
-    price: 335000000,
-    oldPrice: null,
-    badge: 'Xe chạy ít',
-    year: 2021,
-    km: 31000,
-    fuel: 'Xăng',
-    gearbox: 'Tự động',
-    origin: 'Lắp ráp trong nước',
-    body: 'Hatchback 5 chỗ',
-    engine: '1.25L, 83 mã lực',
-    color: 'Trắng',
-    plate: 'Biển Bình Dương',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe nữ chủ đi làm nội thành, odo thật 31.000 km. Sơn nguyên bản toàn bộ, gầm chắc, rất tiết kiệm nhiên liệu, phù hợp gia đình mua xe đầu tiên.',
-    features: ['Cảm biến lùi', 'Camera lùi', 'Màn hình cảm ứng', 'Điều hoà tự động', 'Khởi động nút bấm'],
-    images: ['assets/images/morning-1.jpg', 'assets/images/morning-2.jpg', 'assets/images/morning-3.jpg']
+    "id": "ford-ranger-2006",
+    "name": "Ford Ranger",
+    "brand": "Ford",
+    "type": "oto",
+    "price": 137000000,
+    "oldPrice": null,
+    "badge": "Số sàn 2 cầu",
+    "year": 2006,
+    "km": 0,
+    "fuel": "Dầu",
+    "gearbox": "Số sàn",
+    "origin": "",
+    "body": "Bán tải",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Ford Ranger đời 2006, số sàn, máy dầu, 2 cầu. Không đâm đụng, không ngập nước.",
+    "features": [
+      "Số sàn",
+      "Máy dầu",
+      "2 cầu",
+      "Không đâm đụng, không ngập nước"
+    ],
+    "images": [
+      "assets/images/ford-ranger-2006-1.jpg",
+      "assets/images/ford-ranger-2006-2.jpg",
+      "assets/images/ford-ranger-2006-3.jpg",
+      "assets/images/ford-ranger-2006-4.jpg",
+      "assets/images/ford-ranger-2006-5.jpg",
+      "assets/images/ford-ranger-2006-6.jpg"
+    ]
   },
   {
-    id: 'mazda3-2020-luxury',
-    name: 'Mazda 3 1.5 Luxury',
-    brand: 'Mazda',
-    type: 'oto',
-    price: 565000000,
-    oldPrice: 590000000,
-    badge: 'Giảm 25 triệu',
-    year: 2020,
-    km: 48000,
-    fuel: 'Xăng',
-    gearbox: 'Tự động',
-    origin: 'Lắp ráp trong nước',
-    body: 'Sedan 5 chỗ',
-    engine: '1.5L Skyactiv, 110 mã lực',
-    color: 'Đỏ',
-    plate: 'Biển TP.HCM',
-    location: 'Showroom Bảo Thắng',
-    description: 'Bản Luxury còn rất mới, cách âm và nội thất hơn hẳn xe cùng tầm giá. Xe chưa qua sửa chữa lớn, hồ sơ bảo dưỡng tại Mazda chính hãng.',
-    features: ['Cruise control', 'Cảm biến trước sau', 'Đèn LED tự động', 'Khởi động từ xa', 'Gương gập điện'],
-    images: ['assets/images/mazda3-1.jpg', 'assets/images/mazda3-2.jpg', 'assets/images/mazda3-3.jpg', 'assets/images/mazda3-4.jpg']
+    "id": "mitsubishi-jolie-2004",
+    "name": "Mitsubishi Jolie",
+    "brand": "Mitsubishi",
+    "type": "oto",
+    "price": 85000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2004,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "Số sàn",
+    "origin": "",
+    "body": "MPV",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Mitsubishi Jolie đời 2004, số sàn, máy lạnh đầy đủ. Không đâm đụng, không ngập nước.",
+    "features": [
+      "Số sàn",
+      "Máy lạnh đầy đủ",
+      "Không đâm đụng, không ngập nước"
+    ],
+    "images": [
+      "assets/images/mitsubishi-jolie-2004-1.jpg",
+      "assets/images/mitsubishi-jolie-2004-2.jpg",
+      "assets/images/mitsubishi-jolie-2004-3.jpg",
+      "assets/images/mitsubishi-jolie-2004-4.jpg",
+      "assets/images/mitsubishi-jolie-2004-5.jpg",
+      "assets/images/mitsubishi-jolie-2004-6.jpg"
+    ]
   },
   {
-    id: 'ranger-2018-xls',
-    name: 'Ford Ranger XLS 4x2 AT',
-    brand: 'Ford',
-    type: 'oto',
-    price: 585000000,
-    oldPrice: null,
-    badge: null,
-    year: 2018,
-    km: 96000,
-    fuel: 'Dầu',
-    gearbox: 'Tự động',
-    origin: 'Nhập khẩu Thái Lan',
-    body: 'Bán tải 5 chỗ',
-    engine: '2.2L Diesel, 158 mã lực',
-    color: 'Xám',
-    plate: 'Biển Đồng Nai',
-    location: 'Showroom Bảo Thắng',
-    description: 'Bán tải chạy được cả việc gia đình và chở hàng nhẹ, thùng nguyên bản không móp. Máy dầu khoẻ, vừa thay dầu và bộ lọc, gầm được rửa và kiểm tra sạch sẽ.',
-    features: ['Lót thùng', 'Nắp thùng cuộn', 'Màn hình Android', 'Camera lùi', 'Bệ bước chân'],
-    images: ['assets/images/ranger-1.jpg', 'assets/images/ranger-2.jpg', 'assets/images/ranger-3.jpg']
+    "id": "hyundai-hd65-2014",
+    "name": "Hyundai HD65",
+    "brand": "Hyundai",
+    "type": "tai",
+    "price": 239000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2014,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín dài 4m5",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Hyundai HD65 đời 2014, tải trọng 1 tấn 6, thùng kín dài 4m5. Nguyên rin, không lỗi.",
+    "features": [
+      "Tải trọng 1 tấn 6",
+      "Thùng kín dài 4m5",
+      "Nguyên rin",
+      "Không lỗi"
+    ],
+    "images": [
+      "assets/images/hyundai-hd65-2014-1.jpg",
+      "assets/images/hyundai-hd65-2014-2.jpg",
+      "assets/images/hyundai-hd65-2014-3.jpg",
+      "assets/images/hyundai-hd65-2014-4.jpg",
+      "assets/images/hyundai-hd65-2014-5.jpg",
+      "assets/images/hyundai-hd65-2014-6.jpg"
+    ],
+    "tonnage": "1,6 tấn"
   },
   {
-    id: 'porter-h150-2020',
-    name: 'Hyundai New Porter H150 1,5 tấn',
-    brand: 'Hyundai',
-    type: 'tai',
-    price: 320000000,
-    oldPrice: 338000000,
-    badge: 'Giảm 18 triệu',
-    year: 2020,
-    km: 78000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng mui bạt',
-    engine: '2.5L Diesel, 130 mã lực',
-    color: 'Trắng',
-    plate: 'Biển TP.HCM, còn hạn đăng kiểm',
-    tonnage: '1,5 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe tải nhẹ chạy phố rất linh hoạt, vào được nhiều tuyến đường cấm giờ. Thùng mui bạt còn tốt, bạt mới thay, khung thùng không rỉ.',
-    features: ['Thùng mui bạt mới', 'Còn hạn đăng kiểm dài', 'Phù hợp chở hàng nội thành', 'Đã thay lốp trước'],
-    images: ['assets/images/porter-1.jpg', 'assets/images/porter-2.jpg', 'assets/images/porter-3.jpg']
+    "id": "kia-k165-2016",
+    "name": "KIA K165",
+    "brand": "KIA",
+    "type": "tai",
+    "price": 187000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2016,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín dài 3m5",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "KIA K165 đời 2016, tải trọng 2 tấn 3, thùng kín dài 3m5. Nguyên rin, không lỗi.",
+    "features": [
+      "Tải trọng 2 tấn 3",
+      "Thùng kín dài 3m5",
+      "Nguyên rin",
+      "Không lỗi"
+    ],
+    "images": [
+      "assets/images/kia-k165-2016-1.jpg",
+      "assets/images/kia-k165-2016-2.jpg",
+      "assets/images/kia-k165-2016-3.jpg",
+      "assets/images/kia-k165-2016-4.jpg",
+      "assets/images/kia-k165-2016-5.jpg",
+      "assets/images/kia-k165-2016-6.jpg"
+    ],
+    "tonnage": "2,3 tấn"
   },
   {
-    id: 'ollin-700b-2019',
-    name: 'Thaco Ollin 700B 7 tấn',
-    brand: 'Thaco',
-    type: 'tai',
-    price: 395000000,
-    oldPrice: null,
-    badge: null,
-    year: 2019,
-    km: 142000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng kín',
-    engine: '3.8L Diesel, 140 mã lực',
-    color: 'Xanh',
-    plate: 'Biển Long An',
-    tonnage: '7 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe chở hàng liên tỉnh, máy nguyên bản chưa đại tu. Thùng kín kích thước 6,2 m, sàn thùng còn chắc, nhíp và bạc nhíp vừa kiểm tra.',
-    features: ['Thùng kín 6,2 m', 'Máy chưa đại tu', 'Nhíp mới kiểm tra', 'Hỗ trợ vay 70%'],
-    images: ['assets/images/ollin-1.jpg', 'assets/images/ollin-2.jpg', 'assets/images/ollin-3.jpg']
+    "id": "isuzu-91ps-2017",
+    "name": "Isuzu 91PS",
+    "brand": "Isuzu",
+    "type": "tai",
+    "price": 0,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2017,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kèo bạt dài 4m4, 5 bửng mở",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Isuzu 91PS đời 2017, tải trọng 1 tấn 990, thùng kèo bạt dài 4m4, 5 bửng mở. Máy số nguyên rin, không đâm đụng, không ngập nước.",
+    "features": [
+      "Tải trọng 1 tấn 990",
+      "Thùng dài 4m4, 5 bửng mở",
+      "Máy số nguyên rin",
+      "Không đâm đụng, không ngập nước"
+    ],
+    "images": [
+      "assets/images/isuzu-91ps-2017-1.jpg",
+      "assets/images/isuzu-91ps-2017-2.jpg",
+      "assets/images/isuzu-91ps-2017-3.jpg",
+      "assets/images/isuzu-91ps-2017-4.jpg",
+      "assets/images/isuzu-91ps-2017-5.jpg",
+      "assets/images/isuzu-91ps-2017-6.jpg"
+    ],
+    "tonnage": "1,99 tấn"
   },
   {
-    id: 'isuzu-qkr230-2021',
-    name: 'Isuzu QKR 230 2,3 tấn',
-    brand: 'Isuzu',
-    type: 'tai',
-    price: 425000000,
-    oldPrice: 445000000,
-    badge: 'Mới về',
-    year: 2021,
-    km: 64000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng bạt inox',
-    engine: '2.8L Diesel, 110 mã lực',
-    color: 'Trắng',
-    plate: 'Biển TP.HCM',
-    tonnage: '2,3 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Isuzu máy dầu tiết kiệm bậc nhất phân khúc, phù hợp chạy đường dài. Xe một chủ từ đầu, hồ sơ bảo dưỡng tại Isuzu, thùng inox không rỉ.',
-    features: ['Thùng inox', 'Máy Isuzu tiết kiệm dầu', 'Xe 1 chủ', 'Bảo dưỡng tại hãng'],
-    images: ['assets/images/qkr-1.jpg', 'assets/images/qkr-2.jpg', 'assets/images/qkr-3.jpg']
+    "id": "isuzu-vinh-phat-2020",
+    "name": "Isuzu Vĩnh Phát",
+    "brand": "Isuzu",
+    "type": "tai",
+    "price": 279000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2020,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kèo bạt dài 6m1, 5 bửng mở",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Isuzu Vĩnh Phát đời 2020, tải trọng 1 tấn 7, thùng kèo bạt 5 bửng mở dài 6m1.",
+    "features": [
+      "Tải trọng 1 tấn 7",
+      "Thùng dài 6m1, 5 bửng mở"
+    ],
+    "images": [
+      "assets/images/isuzu-vinh-phat-2020-1.jpg",
+      "assets/images/isuzu-vinh-phat-2020-2.jpg",
+      "assets/images/isuzu-vinh-phat-2020-3.jpg",
+      "assets/images/isuzu-vinh-phat-2020-4.jpg",
+      "assets/images/isuzu-vinh-phat-2020-5.jpg",
+      "assets/images/isuzu-vinh-phat-2020-6.jpg"
+    ],
+    "tonnage": "1,7 tấn"
   },
   {
-    id: 'carry-pro-2020',
-    name: 'Suzuki Carry Pro 810 kg',
-    brand: 'Suzuki',
-    type: 'tai',
-    price: 248000000,
-    oldPrice: null,
-    badge: 'Giá tốt',
-    year: 2020,
-    km: 57000,
-    fuel: 'Xăng',
-    gearbox: 'Số sàn',
-    origin: 'Nhập khẩu Indonesia',
-    body: 'Thùng lửng',
-    engine: '1.5L, 97 mã lực',
-    color: 'Trắng',
-    plate: 'Biển TP.HCM',
-    tonnage: '810 kg',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe tải nhỏ nhập khẩu, bền và ít hỏng, rất phù hợp giao hàng trong thành phố. Máy xăng nổ ngọt, thùng lửng tiện chở vật liệu.',
-    features: ['Xe nhập khẩu', 'Máy xăng bền', 'Chi phí bảo dưỡng thấp', 'Dễ đi đường nhỏ'],
-    images: ['assets/images/carry-1.jpg', 'assets/images/carry-2.jpg']
-  },
-
-  // --- NHÓM 2: 6 XE MỚI THÊM VÀO ---
-  {
-    id: 'dothanh-iz65-2021',
-    name: 'Đô Thành IZ65 Gold 3,5 tấn',
-    brand: 'Đô Thành',
-    type: 'tai',
-    price: 365000000,
-    oldPrice: 380000000,
-    badge: 'Mới về',
-    year: 2021,
-    km: 52000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng mui bạt',
-    engine: '2.8L Isuzu Euro 4',
-    color: 'Xanh dương',
-    plate: 'Biển Bình Dương',
-    tonnage: '3,5 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe máy Isuzu khoẻ và êm, cabin vuông rộng rãi, trang bị sẵn điều hòa và kính chỉnh điện. Thùng bạt tiêu chuẩn 4,3 mét sàn inox sáng đẹp.',
-    features: ['Máy Isuzu tiết kiệm', 'Thùng bạt 4,3m', 'Cabin vuông hiện đại', 'Có sẵn định vị'],
-    images: ['assets/images/iz65-1.jpg', 'assets/images/iz65-2.jpg']
+    "id": "isuzu-3t4-2007",
+    "name": "Isuzu 3,4 tấn",
+    "brand": "Isuzu",
+    "type": "tai",
+    "price": 177000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2007,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín dài 3m5",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Isuzu đời 2007, tải trọng 3 tấn 4, thùng kín dài 3m5. Không lỗi.",
+    "features": [
+      "Tải trọng 3 tấn 4",
+      "Thùng kín dài 3m5",
+      "Không lỗi"
+    ],
+    "images": [
+      "assets/images/isuzu-3t4-2007-1.jpg",
+      "assets/images/isuzu-3t4-2007-2.jpg",
+      "assets/images/isuzu-3t4-2007-3.jpg",
+      "assets/images/isuzu-3t4-2007-4.jpg",
+      "assets/images/isuzu-3t4-2007-5.jpg",
+      "assets/images/isuzu-3t4-2007-6.jpg"
+    ],
+    "tonnage": "3,4 tấn"
   },
   {
-    id: 'hino-xzuv-300-2018',
-    name: 'Hino 300 Series XZU720L 3,5 tấn',
-    brand: 'Hino',
-    type: 'tai',
-    price: 495000000,
-    oldPrice: null,
-    badge: 'Hàng chuẩn',
-    year: 2018,
-    km: 118000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Nhập khẩu 3 cục Nhật Bản',
-    body: 'Thùng kín composite',
-    engine: '4.0L Turbo Diesel',
-    color: 'Trắng',
-    plate: 'Biển TP.HCM',
-    tonnage: '3,5 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Dòng xe tải nồi đồng cối đá hàng đầu phân khúc, máy bền vô đối, chạy đường dài đèo dốc cực bốc. Thùng kín composite giữ nhiệt chở hàng linh kiện, thực phẩm rất tốt.',
-    features: ['Động cơ Hino bền bỉ', 'Thùng kín composite', 'Dàn lốp Michelin 85%', 'Khung gầm nguyên bản'],
-    images: ['assets/images/hino-1.jpg', 'assets/images/hino-2.jpg']
+    "id": "mitsubishi-canter-2007",
+    "name": "Mitsubishi Canter",
+    "brand": "Mitsubishi",
+    "type": "tai",
+    "price": 178000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2007,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng bạt dài 6m1, 5 bửng mở",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Mitsubishi Canter đời 2007, tải trọng 1 tấn 3, thùng bạt 5 bửng mở dài 6m1.",
+    "features": [
+      "Tải trọng 1 tấn 3",
+      "Thùng dài 6m1, 5 bửng mở"
+    ],
+    "images": [
+      "assets/images/mitsubishi-canter-2007-1.jpg",
+      "assets/images/mitsubishi-canter-2007-2.jpg",
+      "assets/images/mitsubishi-canter-2007-3.jpg",
+      "assets/images/mitsubishi-canter-2007-4.jpg",
+      "assets/images/mitsubishi-canter-2007-5.jpg",
+      "assets/images/mitsubishi-canter-2007-6.jpg"
+    ],
+    "tonnage": "1,3 tấn"
   },
   {
-    id: 'teraco-tera100-2022',
-    name: 'Teraco Tera 100 990 kg',
-    brand: 'Teraco',
-    type: 'tai',
-    price: 215000000,
-    oldPrice: 228000000,
-    badge: 'Lướt 2022',
-    year: 2022,
-    km: 26000,
-    fuel: 'Xăng',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng kín inox',
-    engine: '1.3L Mitsubishi Tech',
-    color: 'Trắng',
-    plate: 'Biển Đồng Nai',
-    tonnage: '990 kg',
-    location: 'Showroom Bảo Thắng',
-    description: 'Xe tải nhẹ máy Mitsubishi êm ái như xe con, chiều dài lòng thùng 2,8m dài nhất phân khúc tải dưới 1 tấn. Xe còn rất mới, lốp sơ cua chưa hạ.',
-    features: ['Máy Mitsubishi', 'Thùng dài 2m8', 'Lốp sơ cua chưa hạ', 'Trợ lực lái điện'],
-    images: ['assets/images/tera100-1.jpg', 'assets/images/tera100-2.jpg']
+    "id": "suzuki-550kg-2009",
+    "name": "Suzuki 550 kg",
+    "brand": "Suzuki",
+    "type": "tai",
+    "price": 87000000,
+    "oldPrice": null,
+    "badge": "Giá tốt",
+    "year": 2009,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín full inox",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Xe tải Suzuki 550 kg đời 2009, thùng kín full inox.",
+    "features": [
+      "Thùng kín full inox"
+    ],
+    "images": [
+      "assets/images/suzuki-550kg-2009-1.jpg",
+      "assets/images/suzuki-550kg-2009-2.jpg",
+      "assets/images/suzuki-550kg-2009-3.jpg",
+      "assets/images/suzuki-550kg-2009-4.jpg",
+      "assets/images/suzuki-550kg-2009-5.jpg",
+      "assets/images/suzuki-550kg-2009-6.jpg"
+    ],
+    "tonnage": "550 kg"
   },
   {
-    id: 'veam-vt260-2019',
-    name: 'Veam VT260-1 1,9 tấn (Thùng 6m2)',
-    brand: 'Veam',
-    type: 'tai',
-    price: 345000000,
-    oldPrice: null,
-    badge: null,
-    year: 2019,
-    km: 88000,
-    fuel: 'Dầu',
-    gearbox: 'Số sàn',
-    origin: 'Lắp ráp trong nước',
-    body: 'Thùng mui bạt',
-    engine: '2.8L Isuzu Diesel',
-    color: 'Xanh dương',
-    plate: 'Biển Tây Ninh',
-    tonnage: '1,9 tấn',
-    location: 'Showroom Bảo Thắng',
-    description: 'Dòng xe chuyên chở hàng cồng kềnh vào phố: đệm mút, ống nước, sắt thép. Thùng dài đến 6,2 mét nhưng tải trọng dưới 2 tấn không lo cấm giờ.',
-    features: ['Thùng siêu dài 6m2', 'Vào phố không cấm tải', 'Máy Isuzu', 'Bạt mới may'],
-    images: ['assets/images/veam-1.jpg', 'assets/images/veam-2.jpg']
+    "id": "tata-2022",
+    "name": "TATA",
+    "brand": "TATA",
+    "type": "tai",
+    "price": 0,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2022,
+    "km": 0,
+    "fuel": "Dầu",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín dài 2m7",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Xe tải TATA đời 2022, tải trọng 1 tấn 130 kg, máy dầu, thùng kín dài 2m7. Máy lạnh đầy đủ, nguyên rin, không đâm đụng, không ngập nước.",
+    "features": [
+      "Tải trọng 1 tấn 130 kg",
+      "Máy dầu",
+      "Thùng kín dài 2m7",
+      "Máy lạnh đầy đủ",
+      "Nguyên rin",
+      "Không đâm đụng, không ngập nước"
+    ],
+    "images": [
+      "assets/images/tata-2022-1.jpg",
+      "assets/images/tata-2022-2.jpg",
+      "assets/images/tata-2022-3.jpg",
+      "assets/images/tata-2022-4.jpg",
+      "assets/images/tata-2022-5.jpg",
+      "assets/images/tata-2022-6.jpg"
+    ],
+    "tonnage": "1,13 tấn"
   },
   {
-    id: 'xpander-2020-at',
-    name: 'Mitsubishi Xpander 1.5 AT',
-    brand: 'Mitsubishi',
-    type: 'oto',
-    price: 498000000,
-    oldPrice: 520000000,
-    badge: '7 chỗ gia đình',
-    year: 2020,
-    km: 55000,
-    fuel: 'Xăng',
-    gearbox: 'Tự động',
-    origin: 'Nhập khẩu Indonesia',
-    body: 'MPV 7 chỗ',
-    engine: '1.5L MIVEC',
-    color: 'Nâu bạc',
-    plate: 'Biển TP.HCM',
-    location: 'Showroom Bảo Thắng',
-    description: 'Vua doanh số phân khúc 7 chỗ gia đình, gầm cao, máy bền bỉ và tiết kiệm xăng. Đã lắp màn hình Android xịn, bọc trần 5D và lót sàn.',
-    features: ['7 chỗ rộng rãi', 'Cruise Control', 'Khởi động Start/Stop', 'Đèn LED định vị'],
-    images: ['assets/images/xpander-1.jpg', 'assets/images/xpander-2.jpg']
+    "id": "thaco-2016",
+    "name": "Thaco",
+    "brand": "Thaco",
+    "type": "tai",
+    "price": 100000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2016,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kèo bạt dài 2m5, bửng mở",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Xe tải Thaco đời 2016, tải trọng 775 kg, thùng kèo bạt bửng mở dài 2m5. Máy lạnh đầy đủ, không đâm đụng, không ngập nước.",
+    "features": [
+      "Tải trọng 775 kg",
+      "Thùng dài 2m5, bửng mở",
+      "Máy lạnh đầy đủ",
+      "Không đâm đụng, không ngập nước"
+    ],
+    "images": [
+      "assets/images/thaco-2016-1.jpg",
+      "assets/images/thaco-2016-2.jpg",
+      "assets/images/thaco-2016-3.jpg",
+      "assets/images/thaco-2016-4.jpg",
+      "assets/images/thaco-2016-5.jpg",
+      "assets/images/thaco-2016-6.jpg"
+    ],
+    "tonnage": "775 kg"
   },
   {
-    id: 'city-2021-rs',
-    name: 'Honda City 1.5 RS',
-    brand: 'Honda',
-    type: 'oto',
-    price: 515000000,
-    oldPrice: 535000000,
-    badge: 'Bản thể thao',
-    year: 2021,
-    km: 39000,
-    fuel: 'Xăng',
-    gearbox: 'Tự động',
-    origin: 'Lắp ráp trong nước',
-    body: 'Sedan 5 chỗ',
-    engine: '1.5L i-VTEC, 119 mã lực',
-    color: 'Đỏ thể thao',
-    plate: 'Biển TP.HCM, 1 đời chủ',
-    location: 'Showroom Bảo Thắng',
-    description: 'Bản RS cao cấp nhất với cánh gió sau thể thao, mâm phay đen 16 inch, lẫy chuyển số trên vô lăng. Khoang lái rộng rãi bậc nhất phân khúc B.',
-    features: ['Lẫy chuyển số vô lăng', 'Đèn full LED', 'Khởi động từ xa', 'Dàn âm thanh 8 loa'],
-    images: ['assets/images/city-1.jpg', 'assets/images/city-2.jpg']
+    "id": "veam-2016",
+    "name": "Veam",
+    "brand": "Veam",
+    "type": "tai",
+    "price": 198000000,
+    "oldPrice": null,
+    "badge": null,
+    "year": 2016,
+    "km": 0,
+    "fuel": "",
+    "gearbox": "",
+    "origin": "",
+    "body": "Thùng kín dài 6m1",
+    "engine": "",
+    "color": "",
+    "plate": "",
+    "location": "Showroom Bảo Thắng, Dĩ An, TP. Hồ Chí Minh",
+    "description": "Xe tải Veam đời 2016, tải trọng 3 tấn 5, thùng kín dài 6m1.",
+    "features": [
+      "Tải trọng 3,5 tấn",
+      "Thùng kín dài 6m1"
+    ],
+    "images": [
+      "assets/images/veam-2016-1.jpg",
+      "assets/images/veam-2016-2.jpg",
+      "assets/images/veam-2016-3.jpg",
+      "assets/images/veam-2016-4.jpg",
+      "assets/images/veam-2016-5.jpg",
+      "assets/images/veam-2016-6.jpg"
+    ],
+    "tonnage": "3,5 tấn"
   }
 ];
 
@@ -351,6 +473,7 @@ function formatPrice(value) {
 }
 
 function formatKm(km) {
+  if (!km) return '';
   return Number(km).toLocaleString('vi-VN') + ' km';
 }
 
@@ -444,10 +567,7 @@ function buildCarCard(car) {
       <span class="car-type">${typeLabel(car.type)}</span>
       <h3 class="car-name">${car.name}</h3>
       <ul class="car-specs">
-        <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${car.year}</li>
-        <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> ${formatKm(car.km)}</li>
-        <li><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> ${car.fuel}</li>
-        <li><i class="fa-solid fa-gears" aria-hidden="true"></i> ${car.gearbox}</li>
+        ${[['fa-regular fa-calendar',car.year],['fa-solid fa-gauge-high',formatKm(car.km)],['fa-solid fa-gas-pump',car.fuel],['fa-solid fa-gears',car.gearbox]].filter(x=>x[1]).map(x=>`<li><i class="${x[0]}" aria-hidden="true"></i> ${x[1]}</li>`).join('')}
         ${tonnage}
       </ul>
       <div class="car-price-row">
@@ -506,15 +626,15 @@ function initHomePage() {
     let list = CARS.filter(car => {
       if (state.type !== 'all' && car.type !== state.type) return false;
       if (state.brand && car.brand !== state.brand) return false;
-      if (state.gear && car.gearbox !== state.gear) return false;
-      if (state.fuel && car.fuel !== state.fuel) return false;
+      if (state.gear && car.gearbox && car.gearbox !== state.gear) return false;
+      if (state.fuel && car.fuel && car.fuel !== state.fuel) return false;
       if (state.maxPrice && car.price > state.maxPrice) return false;
       return true;
     });
 
     if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
     else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
-    else if (state.sort === 'km-asc') list.sort((a, b) => a.km - b.km);
+    else if (state.sort === 'km-asc') list.sort((a, b) => (a.km || 1e12) - (b.km || 1e12));
 
     renderGrid(list);
   }
@@ -649,7 +769,7 @@ function initDetailPage() {
 
   document.title = car.name + ' - Ô tô Bảo Thắng';
 
-  const metaDesc = `${car.name} đời ${car.year}, đã đi ${formatKm(car.km)}, giá ${formatPrice(car.price)}. ${car.description}`.slice(0, 155);
+  const metaDesc = `${car.name} đời ${car.year}, giá ${formatPrice(car.price)}. ${car.description}`.slice(0, 155);
   const metaDescEl = document.getElementById('metaDescription');
   if (metaDescEl) metaDescEl.setAttribute('content', metaDesc);
   const ogTitleEl = document.getElementById('ogTitle');
@@ -673,7 +793,7 @@ function initDetailPage() {
   }
 
   document.getElementById('carMeta').innerHTML =
-    `<span>${car.year}</span><span>${formatKm(car.km)}</span><span>${car.gearbox}</span><span>${car.fuel}</span>`;
+    [car.year, formatKm(car.km), car.gearbox, car.fuel].filter(Boolean).map(v => '<span>' + v + '</span>').join('');
 
   const badgeEl = document.getElementById('galleryBadge');
   if (car.badge) {
@@ -710,7 +830,7 @@ function initDetailPage() {
     { icon: 'fa-solid fa-gears', label: 'Hộp số', value: car.gearbox },
     { icon: 'fa-solid fa-gas-pump', label: 'Nhiên liệu', value: car.fuel }
   ];
-  document.getElementById('quickSpecs').innerHTML = quick.map(item => `
+  document.getElementById('quickSpecs').innerHTML = quick.filter(i => i.value).map(item => `
     <div class="quick-item">
       <i class="${item.icon}"></i>
       <div><span>${item.label}</span><strong>${item.value}</strong></div>
@@ -729,9 +849,8 @@ function initDetailPage() {
     ['Xuất xứ', car.origin],
     ['Màu ngoại thất', car.color],
     ['Giấy tờ', car.plate],
-    ['Tình trạng', 'Cam kết không đâm đụng, không ngập nước'],
     ['Vị trí xem xe', car.location]
-  ].filter(Boolean);
+  ].filter(s => s && s[1]);
 
   document.getElementById('specTable').innerHTML = specs
     .map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('');
@@ -756,12 +875,12 @@ function initDetailPage() {
       const digits = phone.replace(/\D/g, '');
 
       if (digits.length < 9 || digits.length > 11) {
-        leadStatus.textContent = 'Số điện thoại cần 10 số, ví dụ 0909123456.';
+        leadStatus.textContent = 'Số điện thoại cần 10 số, ví dụ 0977634440.';
         leadStatus.className = 'form-status error';
         return;
       }
 
-      leadStatus.textContent = `Đã nhận yêu cầu cho xe ${car.name}. Bảo Thắng Auto sẽ gọi lại trong 15 phút.`;
+      leadStatus.textContent = `Đã nhận yêu cầu cho xe ${car.name}. `;
       leadStatus.className = 'form-status success';
       leadForm.reset();
     });

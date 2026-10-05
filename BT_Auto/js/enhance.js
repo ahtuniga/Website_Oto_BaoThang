@@ -2,7 +2,7 @@
    Nạp sau main.js, không sửa logic gốc. */
 (function () {
   'use strict';
-  CONTACT.tiktok = 'https://www.tiktok.com/@baothangauto'; // TODO: thay link TikTok thật
+  CONTACT.tiktok = 'https://www.tiktok.com/@salonotoquocthang';
   const $ = (s, r = document) => r.querySelector(s);
   const SITE = location.origin + location.pathname.replace(/[^/]*$/, '');
   const abs = p => new URL(p, SITE).href;
@@ -71,7 +71,7 @@
         e.preventDefault();
         const name = $('#leadName', form).value.trim(), phone = $('#leadPhone', form).value.trim(), note = $('#leadNote', form).value.trim();
         const d = phone.replace(/\D/g, '');
-        if (d.length < 9 || d.length > 11) { st.textContent = 'Số điện thoại cần 10 số, ví dụ 0909123456.'; st.className = 'form-status error'; return; }
+        if (d.length < 9 || d.length > 11) { st.textContent = 'Số điện thoại cần 10 số, ví dụ 0977634440.'; st.className = 'form-status error'; return; }
         const ok = await copy(carMsg(car, `\nTên: ${name || '(chưa nhập)'}\nSĐT: ${phone}${note ? '\nGhi chú: ' + note : ''}`));
         st.textContent = ok ? 'Đã sao chép yêu cầu. Zalo đang mở, hãy dán và gửi để nhận báo giá.' : 'Hãy bấm nút Chat Zalo để gửi yêu cầu.';
         st.className = 'form-status success';
@@ -121,12 +121,19 @@
       '@context': 'https://schema.org', '@type': 'Car', name: car.name, description: car.description,
       brand: { '@type': 'Brand', name: car.brand }, vehicleModelDate: String(car.year), color: car.color,
       fuelType: car.fuel, vehicleTransmission: car.gearbox,
-      mileageFromOdometer: { '@type': 'QuantitativeValue', value: car.km, unitCode: 'KMT' },
+      ...(car.km ? { mileageFromOdometer: { '@type': 'QuantitativeValue', value: car.km, unitCode: 'KMT' } } : {}),
       image: (car.images || []).map(abs),
-      offers: { '@type': 'Offer', price: car.price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/UsedCondition', url: location.href }
+      ...(car.price ? { offers: { '@type': 'Offer', price: car.price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/UsedCondition', url: location.href } } : {})
     });
     document.head.appendChild(ld);
   }
 
-  document.addEventListener('DOMContentLoaded', () => { updateSavedCount(); common(); home(); detail(); });
+  function extras() {
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { if (await copy(b.dataset.copy)) toast('Đã sao chép: ' + b.dataset.copy); }));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+  document.addEventListener('DOMContentLoaded', () => { extras(); updateSavedCount(); common(); home(); detail(); });
 })();
