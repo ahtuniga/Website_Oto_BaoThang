@@ -135,5 +135,5 @@
       document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
-  document.addEventListener('DOMContentLoaded', () => { extras(); updateSavedCount(); common(); home(); detail(); });
+  document.addEventListener('DOMContentLoaded', async () => { await carsReady; extras(); updateSavedCount(); common(); home(); detail(); });
 })();
