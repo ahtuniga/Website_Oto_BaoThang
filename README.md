@@ -5,8 +5,6 @@ Website giới thiệu và bán xe cho showroom ô tô con và xe tải đã qua
 
 **Demo:** https://website-oto-baothang.leanhtu-leesin.workers.dev
 
-![Giao diện trang chủ](docs/screenshot-home.png)
-
 <!-- Thay docs/screenshot-home.png bằng ảnh chụp thật của website, ví dụ chụp trang chủ và danh sách xe. -->
 
 ## Tính năng
